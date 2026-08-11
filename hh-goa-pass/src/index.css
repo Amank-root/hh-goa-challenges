@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep: #071f16;
+  --color-pine: #0f3d2c;
+  --color-moss: #17513a;
+  --color-ink: #08150f;
+  --color-sun: #f6c527;
+  --color-punch: #ef1d76;
+  --color-cream: #f3ecd8;
+  --color-dim: #cfc4a4;
+
+  --font-display: "Anton", sans-serif;
+  --font-deva: "Rozha One", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Poppins", sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: var(--color-punch);
+  color: #fff;
+}
+
+.bg-studio {
+  background:
+    radial-gradient(1000px 520px at 92% -10%, rgba(246, 197, 39, .10), transparent 60%),
+    radial-gradient(820px 500px at -10% 42%, rgba(239, 29, 118, .10), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(243, 236, 216, .05) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(243, 236, 216, .05) 0 1px, transparent 1px 46px),
+    var(--color-deep);
+}
+
+.hollow {
+  color: var(--color-sun);
+}
+
+@supports ((-webkit-text-stroke: 2px #000)) {
+  .hollow {
+    color: transparent;
+    -webkit-text-stroke: 2.5px var(--color-sun);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tk 24s linear infinite;
+}
+
+@keyframes tk {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.stub-notch::before,
+.stub-notch::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-deep);
+  transform: translateY(-50%);
+  border: 2.5px solid var(--color-ink);
+}
+
+.stub-notch::before {
+  left: -9px;
+}
+
+.stub-notch::after {
+  right: -9px;
+}
+
+.tape {
+  position: absolute;
+  width: 110px;
+  height: 32px;
+  background: rgba(246, 197, 39, .85);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.tape-tl {
+  top: -14px;
+  left: -32px;
+  transform: rotate(-40deg);
+}
+
+.tape-tr {
+  top: -14px;
+  right: -32px;
+  transform: rotate(40deg);
+}
+
+.mat-grid {
+  background:
+    repeating-linear-gradient(0deg, rgba(243, 236, 216, .06) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(243, 236, 216, .06) 0 1px, transparent 1px 34px),
+    rgb(8 21 15 / .35);
+}
+
+.mat-grid::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1.5px dashed rgb(243 236 216 / .16);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.crop-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  max-width: none;
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
